@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Rahul Kumar - Full Stack Developer Portfolio</title>
+    <meta name="description" content="Rahul Kumar - Professional Full Stack Developer specializing in React.js, Node.js, and modern web technologies. View my portfolio and get in touch.">
+    <meta name="keywords" content="Rahul Kumar, Full Stack Developer, React.js, Node.js, Web Developer, Portfolio">
+    <meta name="author" content="Rahul Kumar">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-8px); box-shadow: 0 18px 36px rgba(0,0,0,0.12); }
+        .typing-animation { border-right: 2px solid #667eea; animation: typing 3s steps(30) infinite, blink 1s infinite; display: inline-block; white-space: nowrap; overflow: hidden; }
+        @keyframes typing { 0%,50% { width: 0 } 100% { width: 100% } }
+        @keyframes blink { 0%,50% { border-color: transparent } 51%,100% { border-color: #667eea } }
+        .skill-bar { height: 8px; background: #e5e7eb; border-radius: 4px; overflow: hidden; }
+        .skill-progress { height: 100%; background: linear-gradient(90deg, #667eea, #764ba2); border-radius: 4px; transition: width 2s ease-in-out; }
+        .modal { display: none; position: fixed; z-index: 1000; left:0; top:0; width:100%; height:100%; background: rgba(0,0,0,0.5); }
+        .modal.show { display:flex; align-items:center; justify-content:center; }
+        .notification { position: fixed; top: 20px; right: 20px; padding: 14px 18px; border-radius: 8px; color: white; font-weight: 600; z-index:1001; transform: translateX(400px); transition: transform 0.3s ease; }
+        .notification.show { transform: translateX(0); }
+        .notification.success { background: linear-gradient(135deg,#10b981,#059669); }
+        .notification.error { background: linear-gradient(135deg,#ef4444,#dc2626); }
+        .project-card { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 6px 18px rgba(0,0,0,0.06); }
+        .nav-link { position: relative; transition: color 0.3s ease; }
+        .nav-link::after { content:''; position:absolute; width:0; height:2px; bottom:-4px; left:0; background:#667eea; transition: width 0.3s ease; }
+        .nav-link:hover::after, .nav-link.active::after { width:100%; }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <!-- Notification -->
+    <div id="notification" class="notification"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/90 backdrop-blur-md z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="text-2xl font-bold gradient-bg bg-clip-text text-transparent">
+                    Rahul Kumar
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="nav-link text-gray-700 hover:text-blue-600">Home</a>
+                    <a href="#about" class="nav-link text-gray-700 hover:text-blue-600">About</a>
+                    <a href="#skills" class="nav-link text-gray-700 hover:text-blue-600">Skills</a>
+                    <a href="#projects" class="nav-link text-gray-700 hover:text-blue-600">Projects</a>
+                    <a href="#contact" class="nav-link text-gray-700 hover:text-blue-600">Contact</a>
+                    <button onclick="openAuthModal()" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">Sign Up</button>
+                    <button onclick="openPaymentModal()" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition ml-2">Pay</button>
+                </div>
+                <button class="md:hidden" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobileMenu" class="md:hidden hidden bg-white border-t">
+            <div class="px-4 py-2 space-y-2">
+                <a href="#home" class="block py-2 text-gray-700">Home</a>
+                <a href="#about" class="block py-2 text-gray-700">About</a>
+                <a href="#skills" class="block py-2 text-gray-700">Skills</a>
+                <a href="#projects" class="block py-2 text-gray-700">Projects</a>
+                <a href="#contact" class="block py-2 text-gray-700">Contact</a>
+                <button onclick="openAuthModal()" class="w-full text-left py-2 text-blue-600">Sign Up</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section id="home" class="min-h-screen gradient-bg flex items-center justify-center text-white pt-20">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <div class="mb-8">
+                <div class="w-32 h-32 mx-auto mb-6 rounded-full bg-white/20 flex items-center justify-center text-6xl">👨‍💻</div>
+                <h1 class="text-5xl md:text-6xl font-bold mb-4">Hi, I'm <span class="text-yellow-300">Rahul Kumar</span></h1>
+                <div class="text-xl md:text-2xl mb-8 h-8 overflow-hidden">
+                    <div class="typing-animation">Full Stack Developer & Tech Enthusiast</div>
+                </div>
+                <p class="text-lg md:text-xl mb-8 max-w-2xl mx-auto opacity-90">
+                    Passionate about creating innovative web solutions with modern technologies — React.js, Node.js, and scalable systems.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="#projects" class="bg-white text-blue-600 px-8 py-3 rounded-full font-semibold hover:bg-gray-100 transition">View My Work</a>
+                    <a href="#contact" class="border-2 border-white text-white px-8 py-3 rounded-full font-semibold hover:bg-white hover:text-blue-600 transition">Get In Touch</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">About Me</h2>
+                <div class="w-20 h-1 bg-blue-600 mx-auto"></div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <div class="w-64 h-64 mx-auto bg-gradient-to-br from-blue-400 to-purple-600 rounded-full flex items-center justify-center text-8xl text-white">🚀</div>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-6">Passionate Full Stack Developer</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        I'm a dedicated full stack developer with expertise in modern web technologies. I love creating efficient, scalable, and user-friendly applications that solve real-world problems.
+                    </p>
+                    <div class="grid grid-cols-2 gap-4 mb-6">
+                        <div>
+                            <h4 class="font-semibold text-gray-800">📧 Email</h4>
+                            <p class="text-gray-600">rahulkrpandit07@gmail.com</p>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-gray-800">📱 Phone</h4>
+                            <p class="text-gray-600">+91 7484803176</p>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-gray-800">📱 Alt Phone</h4>
+                            <p class="text-gray-600">+91 6200580619</p>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-gray-800">💼 LinkedIn</h4>
+                            <a href="https://www.linkedin.com/in/mr-rahul-pandit-829226262" target="_blank" class="text-blue-600 hover:underline">View Profile</a>
+                        </div>
+                    </div>
+                    <button onclick="downloadResume()" class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition">
+                        <i class="fas fa-download mr-2"></i> Download Resume
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="py-20 bg-gray-50">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Skills & Expertise</h2>
+                <div class="w-20 h-1 bg-blue-600 mx-auto"></div>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-xl shadow-lg card-hover">
+                    <div class="text-3xl mb-4">🎨</div>
+                    <h3 class="text-xl font-semibold mb-4">Frontend Development</h3>
+                    <div class="space-y-4">
+                        <div><div class="flex justify-between mb-2"><span>React.js</span><span>90%</span></div><div class="skill-bar"><div class="skill-progress" style="width: 90%"></div></div></div>
+                        <div><div class="flex justify-between mb-2"><span>JavaScript</span><span>85%</span></div><div class="skill-bar"><div class="skill-progress" style="width: 85%"></div></div></div>
+                        <div><div class="flex justify-between mb-2"><span>HTML/CSS</span><span>95%</span></div><div class="skill-bar"><div class="skill-progress" style="width: 95%"></div></div></div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-lg card-hover">
+                    <div class="text-3xl mb-4">⚙️</div>
+                    <h3 class="text-xl font-semibold mb-4">Backend Development</h3>
+                    <div class="space-y-4">
+                        <div><div class="flex justify-between mb-2"><span>Node.js</span><span>80%</span></div><div class="skill-bar"><div class="skill-progress" style="width: 80%"></div></div></div>
+                        <div><div class="flex justify-between mb-2"><span>Express.js</span><span>75%</span></div><div class="skill-bar"><div class="skill-progress" style="width: 75%"></div></div></div>
+                        <div><div class="flex justify-between mb-2"><span>API Development</span><span>85%</span></div><div class="skill-bar"><div class="skill-progress" style="width: 85%"></div></div></div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-lg card-hover">
+                    <div class="text-3xl mb-4">🗄️</div>
+                    <h3 class="text-xl font-semibold mb-4">Database & Tools</h3>
+                    <div class="space-y-4">
+                        <div><div class="flex justify-between mb-2"><span>MongoDB</span><span>80%</span></div><div class="skill-bar"><div class="skill-progress" style="width: 80%"></div></div></div>
+                        <div><div class="flex justify-between mb-2"><span>MySQL</span><span>75%</span></div><div class="skill-bar"><div class="skill-progress" style="width: 75%"></div></div></div>
+                        <div><div class="flex justify-between mb-2"><span>Git/GitHub</span><span>90%</span></div><div class="skill-bar"><div class="skill-progress" style="width: 90%"></div></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects (with video) -->
+    <section id="projects" class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Featured Projects</h2>
+                <div class="w-20 h-1 bg-blue-600 mx-auto"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="project-card card-hover">
+                    <div class="h-48 bg-gradient-to-br from-blue-400 to-purple-600 flex items-center justify-center text-6xl text-white">🛒</div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-3">E-Commerce Platform</h3>
+                        <p class="text-gray-600 mb-4">Full-stack e-commerce solution with React.js frontend, Node.js backend, and MongoDB database.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm">React.js</span>
+                            <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-sm">Node.js</span>
+                            <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded text-sm">MongoDB</span>
+                        </div>
+                        <div class="flex gap-3">
+                            <button onclick="showProjectDemo('E-Commerce Platform')" class="flex-1 bg-blue-600 text-white py-2 rounded hover:bg-blue-700 transition">Live Demo</button>
+                            <button onclick="showProjectCode('E-Commerce Platform')" class="flex-1 border border-blue-600 text-blue-600 py-2 rounded hover:bg-blue-50 transition">View Code</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card card-hover">
+                    <div class="h-48 bg-gradient-to-br from-green-400 to-blue-600 flex items-center justify-center text-6xl text-white">📱</div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-3">Task Management App</h3>
+                        <p class="text-gray-600 mb-4">Responsive task management application with real-time updates and collaborative features.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm">React.js</span>
+                            <span class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded text-sm">Socket.io</span>
+                            <span class="bg-red-100 text-red-800 px-2 py-1 rounded text-sm">Express.js</span>
+                        </div>
+                        <div class="flex gap-3">
+                            <button onclick="showProjectDemo('Task Management App')" class="flex-1 bg-blue-600 text-white py-2 rounded hover:bg-blue-700 transition">Live Demo</button>
+                            <button onclick="showProjectCode('Task Management App')" class="flex-1 border border-blue-600 text-blue-600 py-2 rounded hover:bg-blue-50 transition">View Code</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card card-hover">
+                    <div class="h-48 bg-gradient-to-br from-purple-400 to-pink-600 flex items-center justify-center text-6xl text-white">📊</div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-3">Analytics Dashboard</h3>
+                        <p class="text-gray-600 mb-4">Interactive dashboard with data visualization, charts, and real-time analytics.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm">React.js</span>
+                            <span class="bg-orange-100 text-orange-800 px-2 py-1 rounded text-sm">Chart.js</span>
+                            <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-sm">Node.js</span>
+                        </div>
+                        <div class="flex gap-3">
+                            <button onclick="showProjectDemo('Analytics Dashboard')" class="flex-1 bg-blue-600 text-white py-2 rounded hover:bg-blue-700 transition">Live Demo</button>
+                            <button onclick="showProjectCode('Analytics Dashboard')" class="flex-1 border border-blue-600 text-blue-600 py-2 rounded hover:bg-blue-50 transition">View Code</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Video Showcase -->
+            <div class="mt-12 max-w-4xl mx-auto">
+                <h3 class="text-2xl font-semibold text-gray-800 mb-4">Project Walkthrough (Video)</h3>
+                <!-- Example YouTube embed; replace src with your video -->
+                <div class="aspect-w-16 aspect-h-9">
+                    <iframe width="100%" height="480" src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Project video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen class="rounded-lg"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-20 bg-gray-50">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Get In Touch</h2>
+                <div class="w-20 h-1 bg-blue-600 mx-auto mb-6"></div>
+                <p class="text-gray-600 text-lg">Have a project in mind? Let's discuss how we can work together!</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="text-2xl font-semibold mb-6">Contact Information</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mr-4"><i class="fas fa-envelope text-blue-600"></i></div>
+                            <div><h4 class="font-semibold">Email</h4><p class="text-gray-600">rahulkrpandit07@gmail.com</p></div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mr-4"><i class="fas fa-phone text-blue-600"></i></div>
+                            <div><h4 class="font-semibold">Phone</h4><p class="text-gray-600">+91 7484803176</p></div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mr-4"><i class="fab fa-linkedin text-blue-600"></i></div>
+                            <div><h4 class="font-semibold">LinkedIn</h4><a href="https://www.linkedin.com/in/mr-rahul-pandit-829226262" target="_blank" class="text-blue-600 hover:underline">Connect with me</a></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <form id="contactForm" class="space-y-6">
+                        <div><label class="block text-sm font-medium text-gray-700 mb-2">Name</label><input type="text" id="contactName" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"></div>
+                        <div><label class="block text-sm font-medium text-gray-700 mb-2">Email</label><input type="email" id="contactEmail" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"></div>
+                        <div><label class="block text-sm font-medium text-gray-700 mb-2">Subject</label><input type="text" id="contactSubject" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"></div>
+                        <div><label class="block text-sm font-medium text-gray-700 mb-2">Message</label><textarea id="contactMessage" rows="5" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"></textarea></div>
+                        <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition font-semibold"><i class="fas fa-paper-plane mr-2"></i> Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-2xl font-bold mb-4">Rahul Kumar</h3>
+                    <p class="text-gray-400 mb-4">Full Stack Developer passionate about creating innovative web solutions.</p>
+                    <div class="flex space-x-4">
+                        <a href="https://www.linkedin.com/in/mr-rahul-pandit-829226262" target="_blank" class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center hover:bg-blue-700 transition"><i class="fab fa-linkedin"></i></a>
+                        <a href="mailto:rahulkrpandit07@gmail.com" class="w-10 h-10 bg-red-600 rounded-full flex items-center justify-center hover:bg-red-700 transition"><i class="fas fa-envelope"></i></a>
+                        <a href="tel:+917484803176" class="w-10 h-10 bg-green-600 rounded-full flex items-center justify-center hover:bg-green-700 transition"><i class="fas fa-phone"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#home" class="hover:text-white transition">Home</a></li>
+                        <li><a href="#about" class="hover:text-white transition">About</a></li>
+                        <li><a href="#skills" class="hover:text-white transition">Skills</a></li>
+                        <li><a href="#projects" class="hover:text-white transition">Projects</a></li>
+                        <li><a href="#contact" class="hover:text-white transition">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Contact Info</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>📧 rahulkrpandit07@gmail.com</li>
+                        <li>📱 +91 7484803176</li>
+                        <li>📱 +91 6200580619</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 Rahul Kumar. All rights reserved. Built with ❤️ and modern web technologies.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Auth Modal (signup + OTP) -->
+    <div id="authModal" class="modal" aria-hidden="true">
+        <div class="bg-white rounded-xl p-8 max-w-md w-full mx-4">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold">Sign Up</h3>
+                <button onclick="closeAuthModal()" class="text-gray-500 hover:text-gray-700"><i class="fas fa-times text-xl"></i></button>
+            </div>
+
+            <form id="signupForm">
+                <div class="space-y-4">
+                    <div><label class="block text-sm font-medium text-gray-700 mb-2">Full Name</label><input type="text" id="signupName" value="Rahul Kumar" required class="w-full px-4 py-3 border border-gray-300 rounded-lg"></div>
+                    <div><label class="block text-sm font-medium text-gray-700 mb-2">Email</label><input type="email" id="signupEmail" value="rahulkrpandit07@gmail.com" required class="w-full px-4 py-3 border border-gray-300 rounded-lg"></div>
+                    <div><label class="block text-sm font-medium text-gray-700 mb-2">Phone</label><input type="tel" id="signupPhone" value="6200580619" required class="w-full px-4 py-3 border border-gray-300 rounded-lg"></div>
+                    <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition font-semibold">Send OTP</button>
+                </div>
+            </form>
+
+            <div id="otpSection" class="hidden mt-6">
+                <div class="text-center mb-4">
+                    <p class="text-gray-600">OTP sent to your phone and email! (Demo)</p>
+                    <p class="text-sm text-gray-500">Check console or notification for demo OTPs.</p>
+                </div>
+                <form id="otpForm">
+                    <div class="space-y-4">
+                        <div><label class="block text-sm font-medium text-gray-700 mb-2">Enter OTP (Phone)</label><input type="text" id="otpPhoneCode" maxlength="6" required class="w-full px-4 py-3 border border-gray-300 rounded-lg text-center text-2xl tracking-widest"></div>
+                        <div><label class="block text-sm font-medium text-gray-700 mb-2">Enter OTP (Email)</label><input type="text" id="otpEmailCode" maxlength="6" required class="w-full px-4 py-3 border border-gray-300 rounded-lg text-center text-2xl tracking-widest"></div>
+                        <button type="submit" class="w-full bg-green-600 text-white py-3 rounded-lg hover:bg-green-700 transition font-semibold">Verify OTP & Register</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div id="paymentModal" class="modal" aria-hidden="true">
+        <div class="bg-white rounded-xl p-8 max-w-md w-full mx-4">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold">Payment</h3>
+                <button onclick="closePaymentModal()" class="text-gray-500 hover:text-gray-700"><i class="fas fa-times text-xl"></i></button>
+            </div>
+
+            <div id="paymentStep1">
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Amount (INR)</label>
+                        <input type="number" id="payAmount" min="1" value="100" class="w-full px-4 py-3 border border-gray-300 rounded-lg"/>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Pay From (Account shown for demo)</label>
+                        <div class="p-4 bg-gray-50 rounded">
+                            <p class="text-sm">Bank: Punjab National Bank</p>
+                            <p class="text-sm">A/C Holder: MR.RAHUL PANDIT</p>
+                            <p class="text-sm">A/C No: <strong>4992000100188257</strong></p>
+                            <p class="text-sm">IFSC: <strong>PUNB0499200</strong></p>
+                            <p class="text-sm">MICR: 843024002</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-3">
+                        <button onclick="requestPaymentOTP()" class="flex-1 bg-blue-600 text-white py-2 rounded hover:bg-blue-700 transition">Request OTP to Phone</button>
+                        <button onclick="closePaymentModal()" class="flex-1 border border-gray-300 py-2 rounded">Cancel</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="paymentStep2" class="hidden mt-4">
+                <div class="space-y-4">
+                    <div><label class="block text-sm font-medium text-gray-700 mb-2">Enter Payment OTP</label><input type="text" id="paymentOtpInput" maxlength="6" class="w-full px-4 py-3 border border-gray-300 rounded-lg text-center text-2xl tracking-widest"/></div>
+                    <div class="flex gap-3">
+                        <button onclick="confirmPayment()" class="flex-1 bg-green-600 text-white py-2 rounded hover:bg-green-700 transition">Confirm Payment</button>
+                        <button onclick="resendPaymentOtp()" class="flex-1 border border-gray-300 py-2 rounded">Resend OTP</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<script>
+    // Utilities
+    function showNotification(message, type='success') {
+        const n = document.getElementById('notification');
+        n.textContent = message;
+        n.className = `notification ${type} show`;
+        setTimeout(()=> n.classList.remove('show'), 4500);
+    }
+
+    function toggleMobileMenu() {
+        const menu = document.getElementById('mobileMenu');
+        menu.classList.toggle('hidden');
+    }
+
+    // Auth modal
+    function openAuthModal() {
+        document.getElementById('authModal').classList.add('show');
+    }
+    function closeAuthModal() {
+        document.getElementById('authModal').classList.remove('show');
+        document.getElementById('otpSection').classList.add('hidden');
+        document.getElementById('signupForm').classList.remove('hidden');
+    }
+
+    // Payment modal
+    function openPaymentModal() {
+        document.getElementById('paymentModal').classList.add('show');
+        document.getElementById('paymentStep2').classList.add('hidden');
+        document.getElementById('paymentStep1').classList.remove('hidden');
+    }
+    function closePaymentModal() {
+        document.getElementById('paymentModal').classList.remove('show');
+    }
+
+    // OTP generation helpers (demo only)
+    function generateOTP() {
+        return Math.floor(100000 + Math.random() * 900000).toString();
+    }
+
+    let signupPhoneOTP = '';
+    let signupEmailOTP = '';
+    let paymentOTP = '';
+
+    // Signup form submit
+    document.getElementById('signupForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const name = document.getElementById('signupName').value;
+        const email = document.getElementById('signupEmail').value;
+        const phone = document.getElementById('signupPhone').value;
+
+        // Generate OTPs for phone and email (demo: show in console and notification)
+        signupPhoneOTP = generateOTP();
+        signupEmailOTP = generateOTP();
+
+        console.log(`Demo OTP (phone -> ${phone}): ${signupPhoneOTP}`);
+        console.log(`Demo OTP (email -> ${email}): ${signupEmailOTP}`);
+
+        // Show OTP section
+        document.getElementById('signupForm').classList.add('hidden');
+        document.getElementById('otpSection').classList.remove('hidden');
+
+        showNotification(`Demo OTPs sent. Phone OTP: ${signupPhoneOTP} | Email OTP: ${signupEmailOTP}`, 'success');
+    });
+
+    // OTP verify
+    document.getElementById('otpForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const inputPhone = document.getElementById('otpPhoneCode').value.trim();
+        const inputEmail = document.getElementById('otpEmailCode').value.trim();
+
+        if (inputPhone === signupPhoneOTP && inputEmail === signupEmailOTP) {
+            showNotification('Account created successfully! You are registered (demo).', 'success');
+            closeAuthModal();
+            // Reset
+            document.getElementById('signupForm').reset();
+            document.getElementById('otpForm').reset();
+            signupPhoneOTP = ''; signupEmailOTP = '';
+        } else {
+            showNotification('Invalid OTP(s). Please try again.', 'error');
+        }
+    });
+
+    // Contact form
+    document.getElementById('contactForm').addEventListener('submit', function(e){
+        e.preventDefault();
+        showNotification("Message sent successfully! I'll get back to you soon.", 'success');
+        this.reset();
+    });
+
+    // Project demo/code (placeholders)
+    function showProjectDemo(name) { showNotification(`Opening ${name} demo... (demo)`, 'success'); }
+    function showProjectCode(name) { showNotification(`Opening ${name} source code... (demo)`, 'success'); }
+
+    // Download resume (demo)
+    function downloadResume() {
+        showNotification('Resume download started (demo).', 'success');
+    }
+
+    // Payment flow (demo)
+    function requestPaymentOTP(){
+        const amount = document.getElementById('payAmount').value;
+        if (!amount || amount <= 0) { showNotification('Please enter a valid amount.', 'error'); return; }
+
+        // generate payment OTP (demo)
+        paymentOTP = generateOTP();
+        const demoPhone = document.getElementById('signupPhone')?.value || '6200580619';
+        console.log(`Demo Payment OTP to ${demoPhone}: ${paymentOTP}`);
+
+        showNotification(`Payment OTP sent to ${demoPhone} (demo). OTP: ${paymentOTP}`, 'success');
+
+        // show step 2
+        document.getElementById('paymentStep1').classList.add('hidden');
+        document.getElementById('paymentStep2').classList.remove('hidden');
+    }
+
+    function resendPaymentOtp() {
+        paymentOTP = generateOTP();
+        const demoPhone = document.getElementById('signupPhone')?.value || '6200580619';
+        console.log(`Resent Demo Payment OTP to ${demoPhone}: ${paymentOTP}`);
+        showNotification(`Resent Payment OTP to ${demoPhone} (demo). OTP: ${paymentOTP}`, 'success');
+    }
+
+    function confirmPayment() {
+        const entered = document.getElementById('paymentOtpInput').value.trim();
+        const amount = document.getElementById('payAmount').value;
+        if (entered === paymentOTP && paymentOTP !== '') {
+            showNotification(`Payment of ₹${amount} successful (demo).`, 'success');
+            console.log(`Demo PAYMENT SUCCESS => Amount: ${amount}, A/C: 4992000100188257 (demo)`);
+            // reset
+            paymentOTP = '';
+            document.getElementById('paymentOtpInput').value = '';
+            closePaymentModal();
+        } else {
+            showNotification('Invalid Payment OTP. Try again.', 'error');
+        }
+    }
+
+    // IntersectionObserver for skills animation
+    const observerOptions = { threshold: 0.5, rootMargin: '0px 0px -100px 0px' };
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const skillBars = entry.target.querySelectorAll('.skill-progress');
+                skillBars.forEach(bar => {
+                    const width = bar.style.width;
+                    bar.style.width = '0%';
+                    setTimeout(()=> bar.style.width = width, 200);
+                });
+            }
+        });
+    }, observerOptions);
+    document.querySelectorAll('#skills .card-hover').forEach(card => observer.observe(card));
+
+    // Page load fade
+    window.addEventListener('load', () => {
+        document.body.style.opacity = '0';
+        document.body.style.transition = 'opacity 0.5s ease';
+        setTimeout(()=> document.body.style.opacity = '1', 100);
+    });
+
+    // active nav on scroll
+    window.addEventListener('scroll', () => {
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+        let current = '';
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            if (scrollY >= sectionTop - 200) current = section.getAttribute('id');
+        });
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === `#${current}`) link.classList.add('active');
+        });
+    });
+</script>
+
+</body>
+</html>
